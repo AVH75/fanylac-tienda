@@ -1,0 +1,177 @@
+/* --- Estilos Personalizados para FanyLac --- */
+/* PALETA DARK MODE:
+   --negro-principal: #121212; (Fondo)
+   --gris-oscuro: #1F1F1F; (Contenedores)
+   --blanco-puro: #FFFFFF; (Texto)
+   --amarillo-vibrante: #FFC300; (Accent/Categorías)
+   --rojo-vino: #900C3F; (Botones Principales)
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* --- General y Tipografía --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #121212; /* FONDO: Negro Principal */
+    color: #FFFFFF; /* TEXTO: Blanco */
+}
+
+/* --- CABECERA (Ajustes finos para el logo y el carrito) --- */
+
+/* La cabecera (asumiendo que está en el HTML) debería usar #1F1F1F o #121212.
+   Agrega esta clase a tu elemento principal de cabecera si no tiene estilos: */
+.header-main {
+    background-color: #1F1F1F; /* Gris Oscuro para la cabecera */
+}
+
+/* Asegura que el logo tenga un tamaño razonable */
+.logo-img {
+    height: 40px; 
+    width: auto;
+    object-fit: contain;
+}
+
+/* --- NAVEGACIÓN DE CATEGORÍAS --- */
+.categorias {
+    background-color: #1F1F1F; /* FONDO: Gris Oscuro */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3); /* Sombra más visible en oscuro */
+}
+
+.categoria {
+    padding: 8px 16px;
+    border-radius: 9999px; 
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: #CCC; /* Gris Claro para texto inactivo */
+}
+
+.categoria:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Hover sutil en oscuro */
+    color: #FFF;
+}
+
+.categoria.activo {
+    background-color: #FFC300; /* ACTIVO: Amarillo Vibrante */
+    color: #121212; /* Texto oscuro sobre amarillo */
+    border-color: #FFC300;
+    font-weight: 600;
+}
+
+/* --- SLIDER HERO --- */
+/* Mantiene la misma estructura, solo asegúrate de que el texto dentro 
+   del slider sea blanco (#FFFFFF) para alto contraste. */
+#slider-container {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    flex: 0 0 100%; 
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.slide-overlay {
+    /* Mantiene la capa oscura para que el texto blanco destaque sobre cualquier imagen */
+    background-color: rgba(0, 0, 0, 0.6); 
+    color: #FFFFFF; /* Asegura el texto blanco en el overlay */
+}
+
+/* --- PRODUCTOS (GRID) --- */
+#productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.producto {
+    background-color: #1F1F1F; /* CARDS: Gris Oscuro */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Sombra más fuerte y oscura */
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 1px solid #333; /* Borde sutil */
+    display: flex;
+    flex-direction: column;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.6);
+}
+
+/*... (el resto de estilos de imagen y contenido se mantienen) ...*/
+
+/* --- BOTONES DE PRODUCTO (Asumiendo que tienes un botón de "Agregar" o similar) --- */
+.button-add {
+    /* Botón tipo Grill Master (Alto Contraste) */
+    background-color: #FFC300; /* Amarillo Vibrante */
+    color: #121212; /* Texto negro sobre el amarillo */
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+.button-add:hover {
+    background-color: #FFD54F; /* Tono más claro al pasar el ratón */
+}
+
+/* --- ASIDE CARRITO LATERAL --- */
+.carrito {
+    background-color: #1F1F1F; /* CARRITO: Gris Oscuro */
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.5);
+    color: #FFFFFF;
+}
+
+.carrito-header {
+    border-bottom: 1px solid #333; /* Separador sutil */
+}
+
+.item-carrito {
+    border-bottom: 1px solid #333; /* Separador sutil */
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #1F1F1F; /* FOOTER: Gris Oscuro */
+    color: #CCC; /* Gris Claro */
+    font-size: 0.9rem;
+    border-top: 1px solid #333;
+}
+
+footer a {
+    color: #CCC;
+}
+
+footer a:hover {
+    color: #FFFFFF;
+}
+
+
+/* --- ALERTA FLOTANTE --- */
+.alerta {
+    background-color: #900C3F; /* ALERTA: Rojo Vino */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* --- RESPONSIVIDAD (Se mantiene igual) --- */
+@media (max-width: 400px) {
+    .carrito {
+        max-width: 100%;
+        width: 100%;
+    }
+}

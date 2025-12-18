@@ -1,0 +1,93 @@
+{
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Queso Fresco Artesanal",
+      "precio": 15.50,
+      "stock": 10,
+      "categoria": "quesos",
+      "imagen": "img/queso-fresco.png",
+      "descripcion": "Delicioso queso fresco, elaborado de manera artesanal. Suave, cremoso y con un sabor lácteo inigualable. Ideal para consumir solo, con miel o en tus ensaladas."
+    },
+    {
+      "id": 2,
+      "nombre": "Queso Mantecoso",
+      "precio": 18.00,
+      "stock": 8,
+      "categoria": "quesos",
+      "imagen": "img/queso-mantecoso.png",
+      "descripcion": "Queso de textura mantecosa y sabor suavemente salado. Se derrite fácilmente, perfecto para tablas de queso o para gratinar tus platos favoritos."
+    },
+    {
+      "id": 3,
+      "nombre": "Queso Parmesano",
+      "precio": 20,
+      "stock": 15,
+      "categoria": "quesos",
+      "imagen": "img/queso-parmesano.png",
+      "descripcion": "El auténtico sabor italiano en tu mesa. Queso de pasta dura, madurado, con notas intensas y un toque picante. Ralla o córtalo en lascas para pastas y risottos."
+    },
+    {
+      "id": 4,
+      "nombre": "Yogurt con Frutas 1L",
+      "precio": 10.50,
+      "stock": 12,
+      "categoria": "yogurt",
+      "imagen": "img/yogurt-frutas.png",
+      "descripcion": "Yogurt natural cremoso mezclado con trozos de frutas frescas de temporada (fresa, durazno y arándanos). Fuente de probióticos y el desayuno o snack perfecto."
+    },
+    {
+      "id": 5,
+      "nombre": "Frutas Secas Mixtas",
+      "precio": 7.00,
+      "stock": 20,
+      "categoria": "frutas",
+      "imagen": "img/frutas-secas.png",
+      "descripcion": "Energética mezcla premium de almendras, nueces, pasas, arándanos secos y castañas. Ideal para un snack saludable o como complemento para tu yogurt o cereal."
+    },
+    {
+      "id": 6,
+      "nombre": "Rosquitas Caseras",
+      "precio": 5.50,
+      "stock": 25,
+      "categoria": "rosquitas",
+      "imagen": "img/rosquitas.png",
+      "descripcion": "Tradicionales rosquitas horneadas en casa. Ligeramente dulces, crujientes y perfectas para mojar en el café o disfrutar a cualquier hora del día."
+    },
+    {
+      "id": 7,
+      "nombre": "Galletas Integrales",
+      "precio": 6.00,
+      "stock": 30,
+      "categoria": "galletas",
+      "imagen": "img/galletas.png",
+      "descripcion": "Galletas redondas, nutritivas y crujientes, hechas con harina integral, avena y semillas. El snack saludable ideal para cuidar tu figura sin renunciar al sabor."
+    }
+  ],
+  "slider_promociones": [
+    {
+      "id": 101,
+      "title": "¡Oferta Semanal en Quesos!",
+      "subtitle": "20% de descuento en Queso Fresco Artesanal, solo por tiempo limitado.",
+      "cta": "Ver Oferta",
+      "link_action": "quesos",
+      "img": "img/slider/promocion-queso.png"
+    },
+    {
+      "id": 102,
+      "title": "¡Nuevo: Yogurt con Arándanos!",
+      "subtitle": "Prueba nuestro sabor de temporada: arándanos frescos y probióticos para tu salud.",
+      "cta": "Comprar Ahora",
+      "link_action": "yogurt",
+      "img": "img/slider/promocion-yogurt.png"
+    },
+    {
+      "id": 103,
+      "title": "¡Pack de Snacks Saludables!",
+      "subtitle": "Rosquitas + Frutas Secas: la combinación perfecta para la oficina o el gimnasio.",
+      "cta": "Ver Packs",
+      "link_action": "frutas",
+      "img": "img/slider/promocion-snacks.png"
+    }
+  ]
+}

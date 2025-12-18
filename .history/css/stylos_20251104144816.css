@@ -1,0 +1,700 @@
+/* =============================
+    FanyLac - Estilo Gourmet Oscuro Moderno (ACTUALIZADO)
+    ============================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&family=Great+Vibes&display=swap');
+
+
+:root {
+    --fondo: #121212;
+    --panel: #1e1e1e;
+    --texto: #f0f0f0;
+    --acento: #ffcc33;
+    --gris: #2a2a2a;
+    --borde: #333;
+    --alerta: #f5b301;
+    --texto-descripcion: #ffffff;
+}
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- CABECERA FIJA CORREGIDA Y CENTRADA ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--fondo);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 6px 14px; /* 🔹 antes 10px 20px — menos altura */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    margin-bottom: 0 !important; /* 🔹 evita hueco debajo */
+}
+
+header .controls {
+    flex-grow: 1;
+    max-width: 600px;
+    margin: 0 10px; /* 🔹 más estrecho para móviles */
+}
+nav {
+    position: sticky;
+    top: 60px; /* 🔹 ajustado a la nueva altura del header */
+    z-index: 999;
+    background-color: #1a1a1a;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+@media (max-width: 768px) {
+    nav {
+        top: 64px !important; /* 🔹 para móviles */
+    }
+}
+
+
+/* ===================================================
+   🧀 LOGO FANYLAC
+   Control de tamaño del logo e identificación visual
+=================================================== */
+/* Contenedor del logo y nombre */
+header .logo a {
+    display: flex;
+    align-items: center;
+    gap: 0rem; /* 🔹 Sin espacio entre el logo y el texto */
+}
+
+/* Imagen del logo */
+header .logo .logo-imagen {
+    height: 120px; /* Ajusta según gusto */
+    width: auto;
+    transition: all 0.3s ease;
+}
+
+/* Texto "FanyLac" */
+header .logo span {
+    font-size: 2rem;
+    color: var(--acento);
+    font-weight: 700;
+    margin-left: -0.5rem; /* 🔹 Acerca el texto al logo */
+    line-height: 1;
+}
+
+/* 🔹 Ajuste en móviles */
+@media (max-width: 768px) {
+    header .logo .logo-imagen {
+        height: 80px;
+    }
+    header .logo span {
+        font-size: 1.6rem;
+        margin-left: -0.3rem; /* 🔹 Mantiene el texto pegado al logo */
+    }
+}
+
+
+/* El Input del Buscador */
+.buscador-contenedor input {
+    width: 100%; 
+}
+
+/* Barra de búsqueda */
+.barra-busqueda {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: var(--fondo);
+    padding: 8px 0;
+}
+
+/* Categorías debajo del buscador (alrededor de la línea 66 en tu CSS) */
+.categorias {
+    display: flex;
+    justify-content: flex-start; /* ⬅️ CAMBIO CLAVE: Alineamos a la izquierda */
+    flex-wrap: nowrap;          /* ⬅️ CAMBIO CLAVE: Deshabilitamos el salto de línea */
+    gap: 10px;
+    margin-top: 5px;
+    /* Las siguientes líneas ya las tenías, pero son cruciales: */
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* Efecto al hacer scroll */
+header.scrolled {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    background: #0e0e0e;
+}
+
+
+/* ---------- HERO SLIDER ---------- */
+
+/* ⭐ 1. Altura Responsive (AJUSTADA PARA MÓVIL) ⭐ 
+   Nueva altura compacta de 12rem (h-48 en Tailwind). */
+#slider {
+    height: 12rem; /* REDUCIDO para que sea más compacto en móviles */
+}
+
+/* ⭐ 2. Tipografía y Botón Responsive (Móvil por defecto) ⭐ 
+   Mantiene los tamaños reducidos para pantallas pequeñas. */
+.slide-overlay h2 {
+    font-size: 1.5rem; /* text-2xl en móvil */
+    line-height: 2rem;
+}
+
+.slide-overlay p {
+    font-size: 1rem; /* text-base en móvil */
+    margin-bottom: 1.5rem;
+}
+
+.boton-slider {
+    padding: 0.5rem 1rem; /* Botón más compacto en móvil */
+    font-size: 0.875rem; /* text-sm en móvil */
+}
+
+/* ⭐ 3. Media Query para PC (md: 768px en adelante) ⭐ 
+   La altura y tipografía de PC se mantienen grandes. */
+@media (min-width: 768px) { 
+    /* Altura para PC */
+    #slider {
+        height: 24rem; /* h-96 en PC (sin cambios) */
+    }
+    
+    /* Tipografía para PC: restaurar tamaños grandes */
+    .slide-overlay h2 {
+        font-size: 3rem; 
+        line-height: 1; 
+    }
+    
+    .slide-overlay p {
+        font-size: 1.5rem; 
+        line-height: 2rem; 
+    }
+
+    .boton-slider {
+        padding: 0.75rem 1.5rem; 
+        font-size: 1rem; 
+    }
+}
+
+/* --- Estilos base del Slider (Ordenados) --- */
+
+#slider-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* 🏆 CAMBIO CLAVE 1: GRID PRODUCTOS - ACTUALIZADO Y CORREGIDO */
+main.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* ✅ columnas flexibles */
+    gap: 1.5rem; /* ✅ más espacio entre tarjetas */
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-items: center;
+    align-items: start;
+}
+
+/* --- Tarjeta de producto --- */
+.producto {
+    background: var(--panel);
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+    max-width: 320px;
+}
+
+.producto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(255, 204, 51, 0.4);
+}
+
+/* --- Imagen --- */
+.producto-imagen-wrapper {
+    height: 200px;
+    overflow: hidden;
+    border-bottom: 2px solid var(--borde);
+}
+
+.producto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: filter 0.3s ease;
+}
+
+.producto:hover img {
+    filter: brightness(1.1);
+}
+
+/* --- Contenido --- */
+.producto-contenido {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.producto h3 {
+    font-size: 1rem;
+    color: var(--acento);
+    margin-bottom: 0.3rem;
+}
+
+.producto .descripcion {
+    font-size: 0.85rem;
+    color: var(--texto-descripcion);
+    padding: 0 0.6rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.4;
+    max-height: 4.2em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.precio {
+    font-weight: 600;
+    color: var(--alerta);
+    font-size: 0.9rem;
+}
+
+.stock {
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
+/* --- Botón agregar (VERSIÓN FINAL) --- */
+.boton-agregar {
+    /* Clases base */
+    background: var(--acento); /* Aseguramos que este es tu color amarillo base */
+    color: #000;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    margin: 1rem auto 0;
+    width: 80%;
+
+    /* ESTILOS CLAVE PARA EL EFECTO: CAPA SUPERIOR */
+    position: relative;
+    overflow: hidden;
+    z-index: 1; /* La capa base del botón */
+}
+
+/* Pseudo-elemento para el efecto de brillo CRISTALINO */
+.boton-agregar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* 🎨 DEGRADADO CRISTALINO: Brillo semitransparente que se funde */
+    background: linear-gradient(
+        90deg, 
+        rgba(255, 255, 255, 0.4) 0%,   /* Blanco semitransparente (más sutil) */
+        rgba(255, 255, 255, 0.0) 50%,  /* Transparente en el centro */
+        rgba(255, 255, 255, 0.4) 100%
+    );
+    
+    opacity: 0; /* Invisible por defecto */
+    transition: opacity 0.3s ease-in-out; 
+    z-index: 1; /* Misma capa que el botón base */
+}
+
+.boton-agregar:hover {
+    transform: scale(1.05);
+    color: #000;
+    /* Opción: puedes hacer el color base un poco más claro en hover */
+    background: #ffd84d; 
+}
+
+.boton-agregar:hover::after {
+    opacity: 1; /* Solo mostramos la capa de brillo semitransparente */
+    /* NO usamos transform: Esto evita que el pseudo-elemento cubra todo el espacio de golpe */
+}
+
+/* 🟢 Aseguramos que el texto esté visible */
+.boton-agregar span {
+    position: relative;
+    z-index: 2; /* Siempre encima del pseudo-elemento */
+}
+/* ---------- CARRITO ---------- */
+#carrito {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 360px;
+    height: 100%;
+    background: var(--panel);
+    border-left: 2px solid var(--acento);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: right 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    z-index: 999;
+}
+
+#carrito.open {
+    right: 0;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.6);
+}
+
+/* Overlay oscuro detrás del carrito */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 998;
+}
+#overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#carrito h2 {
+    color: var(--acento);
+    text-align: center;
+    font-size: 1.3rem;
+    border-bottom: 1px solid var(--borde);
+    padding-bottom: 0.5rem;
+}
+
+#lista-carrito {
+    flex-grow: 1;
+    overflow-y: auto;
+    list-style: none;
+    padding-right: 5px;
+}
+
+#lista-carrito::-webkit-scrollbar {
+    width: 6px;
+}
+#lista-carrito::-webkit-scrollbar-thumb {
+    background: var(--acento);
+    border-radius: 10px;
+}
+
+.item-carrito {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--gris);
+    border-radius: 10px;
+    padding: 0.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.item-carrito button {
+    background: var(--acento);
+    border: none;
+    color: #000;
+    border-radius: 5px;
+    padding: 2px 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.item-carrito button:hover {
+    background: #ffd84d;
+}
+
+#total {
+    font-weight: bold;
+    text-align: center;
+    color: var(--acento);
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+}
+/* ---------- BOTONES eliminas carrito ---------- */
+.btn-eliminar {
+  background: transparent;
+  border: none;
+  color: #ff5555;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+}
+.btn-eliminar:hover {
+  color: #ff0000;
+  transform: scale(1.2);
+}
+
+
+/* ---------- BOTONES CARRITO ---------- */
+#btn-whatsapp {
+    background: #25d366;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#btn-whatsapp:hover {
+    background: #20b558;
+}
+
+#seguir-comprando {
+    background: #d33;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#seguir-comprando:hover {
+    background: #b22;
+}
+
+#cerrar-carrito {
+    background: var(--gris);
+    color: var(--texto);
+    border: none;
+    border-radius: 20px;
+    padding: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#cerrar-carrito:hover {
+    background: #444;
+}
+
+/* ---------- ALERTAS ---------- */
+.alerta {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--acento);
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 9999;
+}
+.alerta.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background-color: var(--panel);
+    color: #ccc;
+    text-align: center;
+    padding: 1rem;
+    border-top: 1px solid var(--borde);
+    margin-top: auto;
+}
+
+
+
+/* 📱 BLOQUE 09: MEDIA QUERIES (RESPONSIVE) */
+
+/* MÓVIL (Ajustes para asegurar 2 columnas y reducir padding) */
+@media (max-width: 600px) {
+    main.grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 0.8rem; 
+        padding: 0.75rem;
+    }
+    
+    #carrito {
+        width: 100%; /* El carrito ocupa todo el ancho del móvil */
+    }
+}
+
+/* PC/Tablet Grande (Aumentamos columnas y tamaño de imagen) */
+@media (min-width: 992px) {
+    main.grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 2rem; 
+        padding: 2rem;
+    }
+    
+    .producto-imagen-wrapper {
+        height: 200px; /* Altura mayor para PC */
+    }
+}
+
+
+/* ---------- MENÚ DE CATEGORÍAS FIJO ---------- */
+nav {
+    position: sticky;
+    top: 70px; /* 🔹 Ajusta según la altura real del header */
+    z-index: 999;
+    background-color: #1a1a1a;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    margin-top: 0; /* 🔹 Elimina cualquier espacio extra */
+}
+
+/* 🔹 Ajuste móvil */
+@media (max-width: 768px) {
+    nav {
+        top: 55px; /* Ajusta a la altura del header móvil */
+    }
+}
+
+/* 🔹 CATEGORÍAS */
+nav .categorias {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 10px;
+    padding: 0.6rem 1rem; /* 🔹 Más compacto */
+    margin: 0; /* 🔹 Elimina hueco vertical */
+}
+
+nav .categoria {
+    flex-shrink: 0;
+    background: #2a2a2a;
+    border-radius: 20px;
+    color: #fff;
+    padding: 6px 14px;
+    transition: all 0.2s ease;
+}
+
+nav .categoria:hover,
+nav .categoria.active {
+    background-color: #FFD700;
+    color: #000;
+}
+
+/* 🔹 MOVIL MENU DE AMBURGUEZA */
+@media (max-width: 768px) {
+  #menuCategorias {
+    position: absolute;
+    top: 115px; /* justo debajo del botón */
+    left: 0;
+    right: 0;
+    z-index: 30;
+  }
+
+  #menuCategorias ul {
+    display: flex;
+    flex-direction: column;
+    background-color: #1a1a1a;
+    padding: 10px;
+    margin: 0 10px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  }
+
+  #menuCategorias ul li {
+    margin: 5px 0;
+  }
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    
+    /* ⭐ ESTAS LÍNEAS DEBEN SER REMOVIDAS O COMENTADAS ⭐ */
+    /* display: flex; 
+    flex-direction: column; 
+    align-items: center;    
+    justify-content: center;
+    text-align: center; */
+}
+
+/* Opcional: Si quieres que el texto general del slide esté centrado por si acaso, mantén 'text-align' */
+.slide-overlay {
+    /* ... otras reglas ... */
+    display: flex; /* Mantén display:flex para envolver el contenido */
+    justify-content: center; /* Centrar el contenido horizontalmente */
+    align-items: center; /* Centrar el contenido verticalmente */
+}
+
+/* ---------- ESTILO DE BOTÓN PARA CTA DEL SLIDER (Ver Packs, Comprar Ahora) ---------- */
+
+.slide-overlay .cta-button {
+    /* Fondo amarillo, texto oscuro */
+    background: var(--acento); /* <-- ¡Esto les da el color amarillo! */
+    color: #000; /* Texto negro para asegurar contraste con el fondo amarillo */
+    
+    /* Apariencia */
+    display: inline-block; 
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none; 
+    
+    /* Espaciado y Sombra */
+    padding: 10px 25px;
+    margin-top: 15px; 
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 204, 51, 0.4); 
+    transition: all 0.3s ease;
+}
+
+.slide-overlay .cta-button:hover {
+    background: #ffd84d; 
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 204, 51, 0.6);
+}

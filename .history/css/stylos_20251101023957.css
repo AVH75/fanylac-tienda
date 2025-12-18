@@ -1,0 +1,531 @@
+/* =============================
+    FanyLac - Estilo Gourmet Oscuro Moderno (ACTUALIZADO)
+    ============================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&family=Great+Vibes&display=swap');
+
+
+:root {
+    --fondo: #121212;
+    --panel: #1e1e1e;
+    --texto: #f0f0f0;
+    --acento: #ffcc33;
+    --gris: #2a2a2a;
+    --borde: #333;
+    --alerta: #f5b301;
+    --texto-descripcion: #ffffff;
+}
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- MENÚ DE CATEGORÍAS FIJO ---------- */
+nav {
+    position: sticky;
+    top: 72px; /* ajusta según la altura de tu header (aprox 70px) */
+    z-index: 30; /* debajo del header (que tiene z-40) */
+    background-color: #1a1a1a; /* fondo igual al header */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+/* 🏆 CAMBIO CLAVE: FUERZA EL SCROLL HORIZONTAL */
+nav .categorias {
+    display: flex; /* Asegura que se use Flexbox */
+    justify-content: flex-start; /* Alinea los botones a la izquierda */
+    
+    /* 💥 ESTO ES LO QUE OBLIGA LA HORIZONTALIDAD: */
+    flex-wrap: nowrap !important; /* Deshabilita el salto de línea, ¡es la clave! */
+    
+    overflow-x: auto; /* Permite el scroll horizontal */
+    white-space: nowrap;
+    /* justify-content: center; <-- Quitamos el center para mejor scroll en móvil */
+    
+    /* Propiedades que ya tenías: */
+    gap: 10px;
+    margin-top: 5px;
+    padding: 1rem; /* Aseguramos padding horizontal para no pegar a los lados */
+}
+
+/* Mejoras visuales opcionales */
+nav .categoria {
+    /* Agregamos flex-shrink: 0 para que los botones nunca se encojan */
+    flex-shrink: 0; 
+    transition: all 0.2s ease;
+}
+
+nav .categoria:hover {
+    background-color: #FFD700;
+    color: #000;
+}
+
+/* ---------- CABECERA FIJA CORREGIDA Y CENTRADA ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--fondo);
+    
+    /* Alineación horizontal (flex) */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    
+    padding: 10px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Contenedor del Buscador (Ocupa el centro) */
+header .controls {
+    flex-grow: 1; 
+    max-width: 600px;
+    margin: 0 20px;
+}
+
+/* ===================================================
+   🧀 LOGO FANYLAC
+   Control de tamaño del logo e identificación visual
+=================================================== */
+
+/* Imagen del logo */
+header .logo .logo-imagen {
+    height: 110px; /* 👉 aquí puedes ajustar: 80px, 90px, 100px según tu gusto */
+    width: auto;
+    transition: all 0.3s ease; /* animación suave si cambias tamaño */
+}
+
+/* Texto "FanyLac" */
+header .logo span {
+    font-size: 1.8rem; /* agranda el texto */
+    color: var(--acento); /* mantiene tu color de marca */
+    font-weight: 700;
+    margin-left: 0.4rem; /* separa un poco del logo */
+}
+
+/* 🔹 Ajuste en móviles */
+@media (max-width: 768px) {
+    header .logo .logo-imagen {
+        height: 60px; /* más pequeño en pantallas pequeñas */
+    }
+    header .logo span {
+        font-size: 1.4rem; /* texto más compacto en móviles */
+    }
+}
+
+/* El Input del Buscador */
+.buscador-contenedor input {
+    width: 100%; 
+}
+
+/* Barra de búsqueda */
+.barra-busqueda {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: var(--fondo);
+    padding: 8px 0;
+}
+
+/* Categorías debajo del buscador (alrededor de la línea 66 en tu CSS) */
+.categorias {
+    display: flex;
+    justify-content: flex-start; /* ⬅️ CAMBIO CLAVE: Alineamos a la izquierda */
+    flex-wrap: nowrap;          /* ⬅️ CAMBIO CLAVE: Deshabilitamos el salto de línea */
+    gap: 10px;
+    margin-top: 5px;
+    /* Las siguientes líneas ya las tenías, pero son cruciales: */
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* Efecto al hacer scroll */
+header.scrolled {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    background: #0e0e0e;
+}
+
+
+/* ---------- HERO SLIDER ---------- */
+#slider-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+}
+
+/* 🏆 CAMBIO CLAVE 1: GRID PRODUCTOS - BASE (2 COLUMNAS MÓVIL) */
+main.grid {
+    display: grid;
+    /* MÓVIL (Por defecto): FORZAMOS 2 COLUMNAS flexibles con un minmax bajo. */
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); 
+    justify-content: center; 
+    gap: 1rem; /* Ajustado para móvil */
+    padding: 1rem; /* Ajustado para móvil */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.producto {
+    background: var(--panel);
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    /* Se elimina el max-width para que la grilla controle el ancho */
+    margin: auto;
+}
+
+.producto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(255, 204, 51, 0.4);
+}
+
+.producto-imagen-wrapper {
+    /* OPTIMIZACIÓN: Establecemos la altura más pequeña como default 
+       para evitar saltos visuales en móvil. */
+    height: 120px; 
+    overflow: hidden;
+    border-bottom: 2px solid var(--borde);
+}
+
+.producto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: filter 0.3s ease;
+}
+
+.producto:hover img {
+    filter: brightness(1.1);
+}
+
+.producto-contenido {
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.producto h3 {
+    font-size: 0.95rem;
+    color: var(--acento);
+    margin-bottom: 0.2rem;
+}
+
+.producto .descripcion {
+    font-size: 0.8rem;
+    color: var(--texto-descripcion);
+    padding: 0 0.6rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+    max-height: 4.2em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.precio {
+    font-weight: 600;
+    color:var(--alerta);
+    font-size: 0.85rem;
+}
+
+.stock {
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
+.boton-agregar {
+    background: var(--acento);
+    color: #000;
+    border: none;
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.8rem;
+    margin: 0.8rem auto 0;
+    width: 75%;
+}
+
+.boton-agregar:hover {
+    background: #ffd84d;
+    transform: scale(1.05);
+}
+
+/* REFUERZO MÓVIL (para garantizar 2 columnas) */
+@media (max-width: 600px) {
+    main.grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 0.8rem; 
+    }
+}
+
+/* PC (4 columnas) */
+@media (min-width: 992px) {
+    main.grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 2rem; 
+        
+        /* Regresamos la altura de la imagen a un valor más grande para PC */
+        .producto-imagen-wrapper {
+             height: 200px;
+        }
+    }
+}
+
+/* ---------- CARRITO ---------- */
+#carrito {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 360px;
+    height: 100%;
+    background: var(--panel);
+    border-left: 2px solid var(--acento);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: right 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    z-index: 999;
+}
+
+#carrito.open {
+    right: 0;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.6);
+}
+
+/* Overlay oscuro detrás del carrito */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 998;
+}
+#overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#carrito h2 {
+    color: var(--acento);
+    text-align: center;
+    font-size: 1.3rem;
+    border-bottom: 1px solid var(--borde);
+    padding-bottom: 0.5rem;
+}
+
+#lista-carrito {
+    flex-grow: 1;
+    overflow-y: auto;
+    list-style: none;
+    padding-right: 5px;
+}
+
+#lista-carrito::-webkit-scrollbar {
+    width: 6px;
+}
+#lista-carrito::-webkit-scrollbar-thumb {
+    background: var(--acento);
+    border-radius: 10px;
+}
+
+.item-carrito {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--gris);
+    border-radius: 10px;
+    padding: 0.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.item-carrito button {
+    background: var(--acento);
+    border: none;
+    color: #000;
+    border-radius: 5px;
+    padding: 2px 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.item-carrito button:hover {
+    background: #ffd84d;
+}
+
+#total {
+    font-weight: bold;
+    text-align: center;
+    color: var(--acento);
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+}
+/* ---------- BOTONES eliminas carrito ---------- */
+.btn-eliminar {
+  background: transparent;
+  border: none;
+  color: #ff5555;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+}
+.btn-eliminar:hover {
+  color: #ff0000;
+  transform: scale(1.2);
+}
+
+
+/* ---------- BOTONES CARRITO ---------- */
+#btn-whatsapp {
+    background: #25d366;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#btn-whatsapp:hover {
+    background: #20b558;
+}
+
+#seguir-comprando {
+    background: #d33;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#seguir-comprando:hover {
+    background: #b22;
+}
+
+#cerrar-carrito {
+    background: var(--gris);
+    color: var(--texto);
+    border: none;
+    border-radius: 20px;
+    padding: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#cerrar-carrito:hover {
+    background: #444;
+}
+
+/* ---------- ALERTAS ---------- */
+.alerta {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--acento);
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 9999;
+}
+.alerta.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background-color: var(--panel);
+    color: #ccc;
+    text-align: center;
+    padding: 1rem;
+    border-top: 1px solid var(--borde);
+    margin-top: auto;
+}
+
+
+
+/* 📱 BLOQUE 09: MEDIA QUERIES (RESPONSIVE) */
+
+/* MÓVIL (Ajustes para asegurar 2 columnas y reducir padding) */
+@media (max-width: 600px) {
+    main.grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 0.8rem; 
+        padding: 0.75rem;
+    }
+    
+    #carrito {
+        width: 100%; /* El carrito ocupa todo el ancho del móvil */
+    }
+}
+
+/* PC/Tablet Grande (Aumentamos columnas y tamaño de imagen) */
+@media (min-width: 992px) {
+    main.grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 2rem; 
+        padding: 2rem;
+    }
+    
+    .producto-imagen-wrapper {
+        height: 200px; /* Altura mayor para PC */
+    }
+}

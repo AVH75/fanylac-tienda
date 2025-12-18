@@ -1,0 +1,167 @@
+/* =========================================================
+    Quesos Del Valle - Estilo Gourmet Oscuro (FanyLac Fusion)
+    - COMPLEMENTO para clases de Tailwind y Lógica JS.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+/* --- Reset y Base (Manteniendo el Dark Mode global) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* --- HEADER, NAV, FOOTER --- */
+/* Los estilos base y de color se manejan con las clases de Tailwind
+   (bg-fanny-black, bg-gray-800, etc.) */
+
+
+/* ================================== */
+/* 1. ESTILOS CRUCIALES DEL SLIDER */
+/* ================================== */
+
+/* Neutralizamos la transición del contenedor para que JS la maneje por opacidad/transform */
+#slider-container {
+    transition: none !important; 
+}
+
+/* El slide ahora usa posición absoluta para apilarse y usar la opacidad */
+#hero-slider {
+    /* Mantenemos el overflow hidden */
+    overflow: hidden; 
+}
+
+.slide {
+    /* Sobrescribimos la definición flex: 0 0 100% que ya no usamos */
+    flex: none;
+    position: absolute !important; /* Necesario para que la transición de opacidad funcione */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* La transición de opacidad se maneja en app.js (updateSlider) */
+}
+
+
+/* ================================== */
+/* 2. ESTILOS DE PRODUCTOS */
+/* ================================== */
+
+/* Mantenemos tus estilos de Dark Mode para la tarjeta */
+.producto {
+    /* Fondo similar a tu var(--panel) */
+    background: #1e1e1e; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.producto:hover {
+    /* Efecto de sombra sutil usando color de acento (#FFD700) */
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); 
+    transform: translateY(-5px); /* Tailwind ya maneja transform:scale */
+}
+
+.producto-imagen-wrapper {
+    /* Borde similar a tu var(--borde) */
+    border-bottom: 2px solid #333; 
+}
+
+.producto img {
+    transition: filter 0.3s ease;
+}
+
+.producto:hover img {
+    filter: brightness(1.1);
+}
+
+.producto .descripcion {
+    /* Garantiza que la descripción corta se vea bien */
+    color: #ffffff; /* Color similar a tu var(--texto-descripcion) */
+    max-height: 4.2em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+
+/* ====================================== */
+/* 3. ESTILOS DEL CARRITO (SIDEBAR) */
+/* ====================================== */
+
+/* Sobreescribimos la transición del carrito para que Tailwind (translate-x) la maneje */
+#carrito {
+    /* La transición de 'right' entra en conflicto con 'translate-x' de Tailwind */
+    transition: transform 0.3s ease-in-out !important; 
+    right: 0 !important; /* Fijamos a la derecha */
+    width: 360px; /* Ancho fijo */
+    z-index: 9999;
+    
+    /* Estilos Dark Mode con colores base */
+    background: #1e1e1e; 
+    color: #f0f0f0;
+    /* Borde de acento (#FFD700) */
+    border-left: 2px solid #FFD700; 
+}
+
+/* Estilos de los ítems del carrito */
+.item-carrito {
+    /* Fondo similar a tu var(--gris) */
+    background: #2a2a2a; 
+}
+
+
+/* ====================================== */
+/* 4. ESTILOS DE ALERTAS (CRUCIALES) */
+/* ====================================== */
+
+/* La posición y transición de la alerta debe estar aquí, ya que es compleja */
+.alerta {
+    position: fixed;
+    top: 1rem; /* Posición superior fija */
+    right: 1rem; /* Posición derecha fija */
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px; /* Rounded-full */
+    font-weight: 700;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    
+    /* Configuración inicial para la transición (fuera de vista y transparente) */
+    opacity: 0;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+/* El JS añade estas clases: */
+.alerta.translate-x-0 {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* ====================================== */
+/* 5. RESPONSIVE */
+/* ====================================== */
+
+@media (max-width: 600px) {
+    /* Ajustes específicos para el grid de productos en móviles */
+    main.grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.8rem;
+        padding: 1rem;
+    }
+
+    .producto-imagen-wrapper {
+        height: 120px;
+    }
+
+    .producto .descripcion {
+        font-size: 0.65rem;
+        max-height: 3.25em;
+        padding: 0 0.4rem;
+    }
+}

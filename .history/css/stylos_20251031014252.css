@@ -1,0 +1,117 @@
+/* -------------------------------------- */
+/* Paleta de Colores:
+   --negro-principal: #121212; (Fondo)
+   --gris-oscuro: #1F1F1F; (Contenedores)
+   --blanco-puro: #FFFFFF; (Texto)
+   --amarillo-vibrante: #FFC300; (Accent/Precios)
+   --rojo-vino: #900C3F; (Botones Principales)
+/* -------------------------------------- */
+
+/* ESTILO GLOBAL DEL CUERPO (Fondo Principal) */
+body {
+    background-color: #121212; /* Dark Charcoal */
+    color: #FFFFFF; /* Texto por defecto blanco */
+    font-family: Arial, sans-serif; /* Asegura una fuente legible */
+}
+
+/* -------------------------------------- */
+
+/* ENCABEZADO Y BARRA DE NAVEGACIÓN (Contenedores) */
+.header {
+    background-color: #1F1F1F; /* Almost Black */
+    padding: 15px 0;
+    border-bottom: 1px solid #333; /* Borde sutil */
+}
+
+/* INPUT DE BÚSQUEDA */
+.search-input {
+    background-color: #333;
+    border: 1px solid #444;
+    color: #FFFFFF;
+    padding: 10px;
+    border-radius: 5px;
+}
+.search-input::placeholder {
+    color: #AAA;
+}
+
+/* -------------------------------------- */
+
+/* BARRA DE CATEGORÍAS (Nav / Filtros) */
+.category-nav {
+    background-color: #121212; /* Mismo fondo principal o #1F1F1F */
+    padding: 10px 0;
+    text-align: center;
+}
+
+.category-nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* CATEGORÍA ACTIVA (El toque de amarillo) */
+.category-nav a.active,
+.category-nav a:hover {
+    background-color: #FFC300; /* Fondo del botón activo */
+    color: #121212; /* Texto oscuro sobre el amarillo */
+    font-weight: bold;
+}
+
+/* -------------------------------------- */
+
+/* TARJETAS DE PRODUCTO (Contenedores) */
+.product-card {
+    background-color: #1F1F1F; /* Gris Oscuro para las cards */
+    color: #FFFFFF;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); /* Sombra oscura para dar relieve */
+    text-align: center;
+}
+
+/* PRECIOS (El toque de amarillo) */
+.product-price {
+    color: #FFC300; /* Amarillo Vibrante */
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* -------------------------------------- */
+
+/* BOTONES PRINCIPALES (Llamados a la Acción) */
+
+/* Botón 'Comprar Ahora' */
+.button-primary {
+    background-color: #900C3F; /* Rojo Vino Intenso */
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.button-primary:hover {
+    background-color: #A01C4F; /* Un tono más claro al pasar el ratón */
+}
+
+/* Botón '+ Agregar' (Inspirado en Grill Master) */
+.button-add {
+    background-color: #FFC300; /* Amarillo Vibrante */
+    color: #121212;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.button-add:hover {
+    background-color: #FFD54F; /* Tono más claro */
+}

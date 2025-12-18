@@ -1,0 +1,294 @@
+/* ========================================================
+    FanyLac - Estilo Gourmet Oscuro Moderno (DOCUMENTADO)
+    ======================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* 🌑 BLOQUE 01: VARIABLES Y RESET BÁSICO */
+:root {
+    --fondo: #121212; /* Fondo principal oscuro */
+    --panel: #1e1e1e; /* Color de fondo de tarjetas y carrito */
+    --texto: #f0f0f0; /* Color de texto principal */
+    --acento: #ffcc33; /* Amarillo FanyLac (Accent) */
+    --gris: #2a2a2a; /* Gris para elementos internos del carrito */
+    --borde: #333; /* Color de bordes y separadores */
+    --alerta: #f5b301;
+    --texto-descripcion: #ffffff;
+}
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* Asegura que el footer se quede abajo */
+}
+
+
+/* 🧭 BLOQUE 02: CABECERA (HEADER) Y BUSCADOR */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--fondo);
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Contenedor del Buscador (Ocupa el centro) */
+header .controls {
+    flex-grow: 1; 
+    max-width: 600px;
+    margin: 0 20px;
+}
+
+/* Imagen del logo */
+header .logo .logo-imagen {
+    height: 100px; 
+}
+
+/* El Input del Buscador */
+.buscador-contenedor input {
+    width: 100%; 
+}
+
+/* Efecto al hacer scroll (Si se implementa en JS) */
+header.scrolled {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    background: #0e0e0e;
+}
+
+
+/* 🏷️ BLOQUE 03: NAVEGACIÓN DE CATEGORÍAS (SCROLL HORIZONTAL) */
+nav {
+    position: sticky;
+    top: 72px; 
+    z-index: 30;
+    background-color: #1a1a1a; 
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+nav .categorias {
+    display: flex; 
+    justify-content: flex-start; /* Alinea los botones a la izquierda para el scroll */
+    
+    /* 💥 CLAVE DE LA MEJORA: FUERZA EL SCROLL HORIZONTAL */
+    flex-wrap: nowrap !important; 
+    
+    overflow-x: auto; /* Permite el scroll horizontal */
+    white-space: nowrap;
+    gap: 10px;
+    margin-top: 5px;
+    padding: 1rem;
+}
+
+nav .categoria {
+    flex-shrink: 0; /* Evita que los botones se achiquen al hacer scroll */
+    transition: all 0.2s ease;
+}
+
+nav .categoria:hover {
+    background-color: #FFD700;
+    color: #000;
+}
+
+
+/* 🖼️ BLOQUE 04: HERO SLIDER */
+#slider-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+}
+
+
+/* 📦 BLOQUE 05: GRID DE PRODUCTOS Y TARJETAS (MÓVIL / PC) */
+main.grid {
+    display: grid;
+    /* MÓVIL (2 COLUMNAS): Valor mínimo bajo para forzar 2 columnas en pantallas pequeñas. */
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); 
+    justify-content: center; 
+    gap: 1rem; 
+    padding: 1rem; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.producto {
+    background: var(--panel);
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.producto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(255, 204, 51, 0.4);
+}
+
+.producto-imagen-wrapper {
+    height: 120px; /* Altura base optimizada para móvil */
+    overflow: hidden;
+    border-bottom: 2px solid var(--borde);
+}
+
+.producto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* Contenido y textos */
+.producto-contenido {
+    padding: 0.8rem;
+    flex-grow: 1;
+}
+
+.producto .descripcion {
+    font-size: 0.8rem;
+    color: var(--texto-descripcion);
+    /* Limita la descripción a 3 líneas */
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.boton-agregar {
+    background: var(--acento);
+    transition: all 0.2s ease;
+}
+
+/* 🛒 BLOQUE 06: CARRITO LATERAL (ASIDE) */
+#carrito {
+    position: fixed;
+    right: -400px; /* Escondido por defecto */
+    top: 0;
+    width: 360px;
+    height: 100%;
+    background: var(--panel);
+    border-left: 2px solid var(--acento);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+    transition: right 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+#carrito.open {
+    right: 0;
+}
+
+/* Estilos de los nuevos campos de totales (Subtotal, Envío, Total) */
+#carrito #total {
+    font-size: 1.5rem; 
+    color: var(--acento);
+}
+
+#costo-envio.gratis {
+    color: #25d366; /* Verde de WhatsApp/Éxito */
+}
+
+.lista-carrito {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* Estilos de Botones de Acción */
+#btn-whatsapp {
+    background: #25d366;
+}
+#vaciar-carrito {
+    background: #d33;
+}
+
+
+/* 🚨 BLOQUE 07: ALERTAS (TOAST NOTIFICATIONS) */
+.alerta {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px); /* Escondida inicialmente */
+    background: var(--acento);
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 9999;
+}
+.alerta.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+
+/* 🦶 BLOQUE 08: FOOTER */
+footer {
+    background-color: var(--panel);
+    color: #ccc;
+    padding: 1rem;
+    border-top: 1px solid var(--borde);
+    margin-top: auto; /* CLAVE: Empuja el footer hacia abajo */
+}
+
+
+/* 📱 BLOQUE 09: MEDIA QUERIES (RESPONSIVE) */
+
+/* MÓVIL (Ajustes para asegurar 2 columnas y reducir padding) */
+@media (max-width: 600px) {
+    main.grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 0.8rem; 
+        padding: 0.75rem;
+    }
+    
+    #carrito {
+        width: 100%; /* El carrito ocupa todo el ancho del móvil */
+    }
+}
+
+/* PC/Tablet Grande (Aumentamos columnas y tamaño de imagen) */
+@media (min-width: 992px) {
+    main.grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 2rem; 
+        padding: 2rem;
+    }
+    
+    .producto-imagen-wrapper {
+        height: 200px; /* Altura mayor para PC */
+    }
+}

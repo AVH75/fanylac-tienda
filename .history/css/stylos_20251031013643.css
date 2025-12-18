@@ -1,0 +1,231 @@
+/* --- Estilos Personalizados para FanyLac --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* --- General y Tipografía --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* --- CABECERA (Ajustes finos para el logo y el carrito) --- */
+
+/* Asegura que el logo tenga un tamaño razonable */
+.logo-img {
+    height: 40px; 
+    width: auto;
+    object-fit: contain;
+}
+
+/* --- NAVEGACIÓN DE CATEGORÍAS --- */
+.categorias {
+    background-color: #f0f0f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.categoria {
+    padding: 8px 16px;
+    border-radius: 9999px; /* Tailwind: rounded-full */
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: #555;
+}
+
+.categoria:hover {
+    background-color: #e0e0e0;
+}
+
+.categoria.activo {
+    background-color: #9b3737; /* Color principal de FanyLac */
+    color: white;
+    border-color: #9b3737;
+    font-weight: 600;
+}
+
+/* --- SLIDER HERO --- */
+#slider-container {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    flex: 0 0 100%; /* Asegura que cada slide ocupe exactamente el 100% del ancho */
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Capa oscura para mejor contraste del texto */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+
+/* --- PRODUCTOS (GRID) --- */
+#productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.producto {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+}
+
+.producto-imagen-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    background-color: #eee;
+}
+
+.producto-imagen-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.producto:hover .producto-imagen-wrapper img {
+    transform: scale(1.05);
+}
+
+.producto-contenido {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* --- ASIDE CARRITO LATERAL --- */
+.carrito {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 350px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.2);
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.carrito.open {
+    transform: translateX(0);
+}
+
+.carrito-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.lista-carrito {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+    overflow-y: auto; /* Scroll dentro del cuerpo del carrito */
+}
+
+.item-carrito {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.item-carrito:last-child {
+    border-bottom: none;
+}
+
+.carrito-footer {
+    padding-top: 20px;
+}
+
+
+/* --- FOOTER --- */
+footer {
+    background-color: #333;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: #ccc;
+}
+
+footer a:hover {
+    color: #fff;
+}
+
+
+/* --- ALERTA FLOTANTE --- */
+.alerta {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px); /* Oculto por defecto */
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    opacity: 0;
+}
+
+.alerta.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* --- RESPONSIVIDAD (Ajuste para móviles si el carrito es muy ancho) --- */
+@media (max-width: 400px) {
+    .carrito {
+        max-width: 100%;
+        width: 100%;
+    }
+}

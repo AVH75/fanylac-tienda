@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧀 FanyLac | Quesos y Lácteos Artesanales del Valle del Perú</title>
+
+  <!-- 🔹 META DESCRIPCIÓN -->
+  <meta name="description" content="FanyLac ofrece quesos y lácteos artesanales elaborados por productores locales del valle del Perú. Frescos, naturales y con la calidad que nos representa.">
+
+  <!-- 🔹 PALABRAS CLAVE -->
+  <meta name="keywords" content="quesos artesanales, lácteos naturales, FanyLac, productos del valle del Perú, quesos Trujillo, yogures naturales, delivery de quesos, lácteos peruanos">
+
+  <!-- 🔹 OPEN GRAPH (para redes sociales) -->
+  <meta property="og:title" content="FanyLac | Quesos y Lácteos Artesanales del Valle del Perú">
+  <meta property="og:description" content="Disfruta el sabor natural del campo con los mejores quesos y lácteos artesanales, elaborados por productores locales del valle del Perú.">
+  <meta property="og:image" content="https://bytsac.com/img/fanylac-banner.jpg">
+  <meta property="og:url" content="https://bytsac.com/fanylac">
+  <meta property="og:type" content="website">
+
+  <meta name="author" content="FanyLac Perú">
+  <link rel="icon" type="image/png" href="https://bytsac.com/img/fanylac-icon.png">
+
+  <!-- 🔹 FUENTES Y ESTILOS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d9b1c25f.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-[Poppins] bg-gray-50 text-gray-800">
+
+  <!-- 🔹 HEADER -->
+  <header class="bg-fanny-yellow text-fanny-black py-4 shadow">
+    <div class="container mx-auto px-6 flex justify-between items-center">
+      <h1 class="text-2xl font-extrabold">🧀 FanyLac</h1>
+      <nav class="space-x-6 hidden md:flex">
+        <a href="#inicio" class="hover:text-yellow-800">Inicio</a>
+        <a href="#productos" class="hover:text-yellow-800">Productos</a>
+        <a href="#nosotros" class="hover:text-yellow-800">Nosotros</a>
+        <a href="#contacto" class="hover:text-yellow-800">Contáctanos</a>
+      </nav>
+      <div id="btn-carrito" class="cursor-pointer relative">
+        <i class="fa-solid fa-cart-shopping text-2xl"></i>
+        <span id="contador-carrito" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-2">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 🔹 CARRITO -->
+  <div id="carrito-container" class="hidden fixed inset-0 bg-black bg-opacity-60 flex justify-end z-50">
+    <div class="bg-white w-full md:w-96 h-full p-6 shadow-lg overflow-y-auto relative">
+      <button id="cerrar-carrito" class="absolute top-4 right-4 text-gray-500 hover:text-black">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <h2 class="text-2xl font-bold mb-4 text-fanny-black">🧺 Tu Carrito</h2>
+      <div id="lista-carrito" class="space-y-4"></div>
+      <div class="mt-6 border-t pt-4 flex justify-between items-center">
+        <span class="font-bold text-lg text-fanny-black">Total:</span>
+        <span id="total-carrito" class="font-bold text-xl text-green-700">S/ 0.00</span>
+      </div>
+      <div class="mt-6 text-center">
+        <button id="vaciar-carrito" class="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400 transition mr-2">
+          Vaciar
+        </button>
+        <button id="finalizar-compra" class="bg-fanny-yellow text-fanny-black px-4 py-2 rounded hover:bg-yellow-400 transition">
+          Finalizar Compra
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔹 SECCIÓN PRINCIPAL SEO -->
+  <section id="inicio" class="bg-white text-center py-12 px-6 md:px-20">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-fanny-black mb-4">
+      Quesos Artesanales FanyLac – Lácteos Naturales del Valle del Perú 🧀
+    </h1>
+    <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+      En <strong>FanyLac</strong> trabajamos junto a <strong>productores locales del valle del Perú</strong>, 
+      quienes elaboran nuestros deliciosos <strong>quesos y lácteos artesanales</strong>. 
+      Nosotros nos encargamos de llevarlos hasta ti <em>frescos, naturales y con la calidad que nos representa</em>.
+    </p>
+
+    <div class="flex justify-center mt-8">
+      <a href="#productos" class="bg-fanny-yellow text-fanny-black font-semibold px-6 py-3 rounded-full shadow hover:bg-yellow-400 transition">
+        Ver Productos
+      </a>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="bg-gray-50 p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <i class="fa-solid fa-cow text-4xl text-fanny-yellow mb-3"></i>
+        <h3 class="text-xl font-bold text-fanny-black">Productores Locales</h3>
+        <p class="text-gray-600">Apoyamos a pequeños productores del valle del Perú, garantizando calidad y frescura.</p>
+      </div>
+      <div class="bg-gray-50 p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <i class="fa-solid fa-truck-fast text-4xl text-fanny-yellow mb-3"></i>
+        <h3 class="text-xl font-bold text-fanny-black">Delivery a Domicilio</h3>
+        <p class="text-gray-600">Llevamos tus quesos y yogures favoritos hasta la puerta de tu casa en Trujillo y alrededores.</p>
+      </div>
+      <div class="bg-gray-50 p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <i class="fa-solid fa-leaf text-4xl text-fanny-yellow mb-3"></i>
+        <h3 class="text-xl font-bold text-fanny-black">Natural y Fresco</h3>
+        <p class="text-gray-600">Sin conservantes ni químicos. Solo sabor auténtico y frescura garantizada en cada producto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 PRODUCTOS -->
+  <section id="productos" class="bg-gray-100 py-12">
+    <h2 class="text-3xl font-bold text-center text-fanny-black mb-8">Nuestros Productos</h2>
+    <div id="lista-productos" class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 md:px-20">
+      <!-- Productos generados dinámicamente -->
+    </div>
+  </section>
+
+  <!-- 🔹 NOSOTROS -->
+  <section id="nosotros" class="bg-white py-12 text-center px-6 md:px-20">
+    <h2 class="text-3xl font-bold text-fanny-black mb-6">Sobre Nosotros</h2>
+    <p class="text-gray-600 max-w-3xl mx-auto leading-relaxed">
+      Somos <strong>FanyLac</strong>, una empresa familiar comprometida con el desarrollo sostenible del campo peruano. 
+      Trabajamos directamente con ganaderos y artesanos del valle del Perú, elaborando productos con amor, tradición y calidad garantizada.
+    </p>
+  </section>
+
+  <!-- 🔹 CONTACTO -->
+  <section id="contacto" class="bg-fanny-yellow py-12 text-center">
+    <h2 class="text-3xl font-bold text-fanny-black mb-4">¿Deseas hacer un pedido?</h2>
+    <p class="text-fanny-black mb-6">Contáctanos por WhatsApp y disfruta de nuestros productos frescos en casa.</p>
+    <a href="https://wa.me/51920165696" target="_blank" class="bg-fanny-black text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-gray-900 transition">
+      📱 Escríbenos al WhatsApp
+    </a>
+  </section>
+
+  <!-- 🔹 FOOTER -->
+  <footer class="bg-gray-900 text-gray-300 text-center py-6">
+    <p>&copy; 2025 FanyLac | Todos los derechos reservados | Distribuido por <a href="https://bytsac.com" class="text-fanny-yellow hover:underline">BytSac</a></p>
+  </footer>
+
+  <!-- 🔹 SCRIPT -->
+  <script src="app.js"></script>
+</body>
+</html>

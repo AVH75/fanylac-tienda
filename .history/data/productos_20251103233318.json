@@ -1,0 +1,201 @@
+{
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Queso Fresco Artesanal",
+      "precio": 15.50,
+      "precio_anterior": 18.00,
+      "es_oferta": true,
+      "stock": 10,
+      "categoria": "quesos",
+      "imagen": "img/queso-fresco.jpeg",
+      "descripcion": "Delicioso queso fresco, elaborado de manera artesanal. Suave, cremoso y con un sabor lácteo inigualable. Ideal para consumir solo, con miel o en tus ensaladas.",
+      "calificacion": 4.8, 
+      "num_reviews": 150
+    },
+    {
+      "id": 2,
+      "nombre": "Queso Mantecoso",
+      "precio": 18.00,
+      "precio_anterior": 22.00,
+      "es_oferta": true,
+      "stock": 8,
+      "categoria": "quesos",
+      "imagen": "img/queso-mantecoso.png",
+      "descripcion": "Queso de textura mantecosa y sabor suavemente salado. Se derrite fácilmente, perfecto para tablas de queso o para gratinar tus platos favoritos.",
+      "calificacion": 4.5, 
+      "num_reviews": 90
+    },
+    {
+      "id": 3,
+      "nombre": "Queso Parmesano",
+      "precio": 20.00,
+      "stock": 15,
+      "categoria": "quesos",
+      "imagen": "img/queso-parmesano.png",
+      "descripcion": "El auténtico sabor italiano en tu mesa. Queso de pasta dura, madurado, con notas intensas y un toque picante. Ralla o córtalo en lascas para pastas y risottos.",
+      "calificacion": 4.9, 
+      "num_reviews": 75
+    },
+    {
+      "id": 4,
+      "nombre": "Yogurt con Frutas 1L",
+      "precio": 10.50,
+      "stock": 12,
+      "categoria": "yogurt",
+      "imagen": "img/yogurt-frutas.png",
+      "descripcion": "Yogurt natural cremoso mezclado con trozos de frutas frescas de temporada (fresa, durazno y arándanos). Fuente de probióticos y el desayuno o snack perfecto.",
+      "calificacion": 4.3, 
+      "num_reviews": 110
+    },
+    {
+      "id": 5,
+      "nombre": "Frutas Secas Mixtas",
+      "precio": 7.00,
+      "stock": 20,
+      "categoria": "frutas",
+      "imagen": "img/frutas-secas.png",
+      "descripcion": "Energética mezcla premium de almendras, nueces, pasas, arándanos secos y castañas. Ideal para un snack saludable o como complemento para tu yogurt o cereal.",
+      "calificacion": 4.6, 
+      "num_reviews": 60
+    },
+    {
+      "id": 6,
+      "nombre": "Rosquitas Caseras",
+      "precio": 5.50,
+      "stock": 25,
+      "categoria": "rosquitas",
+      "imagen": "img/rosquitas.png",
+      "descripcion": "Tradicionales rosquitas horneadas en casa. Ligeramente dulces, crujientes y perfectas para mojar en el café o disfrutar a cualquier hora del día.",
+      "calificacion": 4.1, 
+      "num_reviews": 85
+    },
+    {
+      "id": 7,
+      "nombre": "Galletas Integrales",
+      "precio": 6.00,
+      "stock": 30,
+      "categoria": "galletas",
+      "imagen": "img/galletas.png",
+      "descripcion": "Galletas redondas, nutritivas y crujientes, hechas con harina integral, avena y semillas. El snack saludable ideal para cuidar tu figura sin renunciar al sabor.",
+      "calificacion": 4.0, 
+      "num_reviews": 50
+    },
+    {
+      "id": 8,
+      "nombre": "Mix de Frutas Secas 100 g",
+      "precio": 8.00,
+      "stock": 18,
+      "categoria": "frutas",
+      "imagen": "img/mix-frutas-secas.png",
+      "descripcion": "Combinación de pasas, almendras, nueces y arándanos. Perfecto para mezclar con yogurt o avena en el desayuno.",
+      "calificacion": 4.4, 
+      "num_reviews": 30
+    },
+    {
+      "id": 9,
+      "nombre": "Almendras Tostadas 100 g",
+      "precio": 9.00,
+      "stock": 15,
+      "categoria": "frutas",
+      "imagen": "img/almendras-tostadas.png",
+      "descripcion": "Almendras tostadas sin sal, crujientes y saludables. Ricas en proteínas y grasas buenas.",
+      "calificacion": 4.7, 
+      "num_reviews": 20
+    },
+    {
+      "id": 10,
+      "nombre": "Rosquitas de Quinua 120 g",
+      "precio": 6.50,
+      "stock": 20,
+      "categoria": "rosquitas",
+      "imagen": "img/rosquitas-quinua.png",
+      "descripcion": "Rosquitas ligeras hechas con harina de quinua, horneadas y naturalmente crocantes. Perfectas para acompañar yogurt o café.",
+      "calificacion": 4.2, 
+      "num_reviews": 40
+    },
+    {
+      "id": 11,
+      "nombre": "Rosquitas de Anís 120 g",
+      "precio": 6.00,
+      "stock": 20,
+      "categoria": "rosquitas",
+      "imagen": "img/rosquitas-anis.png",
+      "descripcion": "Tradicionales rosquitas aromatizadas con anís, crujientes y sabrosas. Ideales para cualquier momento del día.",
+      "calificacion": 3.8, 
+      "num_reviews": 25
+    },
+    {
+      "id": 12,
+      "nombre": "Galletas Avena y Miel 150 g",
+      "precio": 7.00,
+      "stock": 22,
+      "categoria": "galletas",
+      "imagen": "img/galletas-avena-miel.png",
+      "descripcion": "Crujientes galletas integrales con avena y miel natural. Perfectas para acompañar yogurt o té.",
+      "calificacion": 4.4, 
+      "num_reviews": 35
+    },
+    {
+      "id": 13,
+      "nombre": "Galletas de Chispas de Chocolate 150 g",
+      "precio": 7.50,
+      "stock": 25,
+      "categoria": "galletas",
+      "imagen": "img/galletas-chocolate.png",
+      "descripcion": "Galletas caseras con chispas de chocolate. Dulces y deliciosas, combinan perfecto con yogurt cremoso.",
+      "calificacion": 4.6, 
+      "num_reviews": 45
+    },
+    {
+      "id": 14,
+      "nombre": "Yogurt de Arándanos 1L",
+      "precio": 10.00,
+      "es_novedad": true,
+      "stock": 10,
+      "categoria": "yogurt",
+      "imagen": "img/yogurt-arandanos.png",
+      "descripcion": "Yogurt natural con arándanos frescos, rico en antioxidantes y sabor suave. Perfecto para comenzar el día.",
+      "calificacion": 4.2, 
+      "num_reviews": 60
+    },
+    {
+      "id": 15,
+      "nombre": "Yogurt de Mango 1L",
+      "precio": 10.00,
+      "es_novedad": true,
+      "stock": 10,
+      "categoria": "yogurt",
+      "imagen": "img/yogurt-mango.png",
+      "descripcion": "Yogurt cremoso con trozos naturales de mango maduro. Ideal para quienes disfrutan de sabores tropicales.",
+      "calificacion": 4.1, 
+      "num_reviews": 55
+    }
+  ],
+  "slider_promociones": [
+    {
+      "id": 101,
+      "title": "¡Oferta Semanal en Quesos!",
+      "subtitle": "20% de descuento en Queso Fresco Artesanal, solo por tiempo limitado.",
+      "cta": "Ver Oferta",
+      "link_action": "quesos",
+      "img": "img/slider/promocion-queso.png"
+    },
+    {
+      "id": 102,
+      "title": "¡Nuevo: Yogurt con Arándanos!",
+      "subtitle": "Prueba nuestro sabor de temporada: arándanos frescos y probióticos para tu salud.",
+      "cta": "Comprar Ahora",
+      "link_action": "yogurt",
+      "img": "img/slider/promocion-yogurt.png"
+    },
+    {
+      "id": 103,
+      "title": "¡Pack de Snacks Saludables!",
+      "subtitle": "Rosquitas + Frutas Secas: la combinación perfecta para la oficina o el gimnasio.",
+      "cta": "Ver Packs",
+      "link_action": "frutas",
+      "img": "img/slider/promocion-snacks.png"
+    }
+  ]
+}

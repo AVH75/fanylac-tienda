@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Quesos Artesanales FanyLac | Venta Online de Lácteos Frescos</title>
+  
+  <meta name="description" content="Descubre los mejores quesos artesanales, frescos y naturales de FanyLac. Compra yogurt, frutas secas y lácteos de alta calidad con delivery. ¡Sabor del valle en tu mesa!" />
+  <meta name="keywords" content="quesos artesanales, fanylac, venta de quesos, lácteos frescos, yogurt natural, delivery quesos, quesos del valle" />
+  <link rel="canonical" href="https://tudominio.com/" /> 
+  <meta name="robots" content="index, follow">
+
+  <!-- 🔹 Open Graph -->
+  <meta property="og:title" content="Quesos Artesanales FanyLac | Lácteos Frescos" />
+  <meta property="og:description" content="Compra quesos, yogurt y lácteos artesanales de la mejor calidad. ¡Sabor natural y fresco!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tudominio.com/" />
+  <meta property="og:image" content="https://tudominio.com/img/logo/fanylac-logo.png" /> 
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'fanny-black': '#1a1a1a',
+            'fanny-yellow': '#FFD700',
+            'fanny-red': '#991B1B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/stylos.css" />
+</head>
+
+<body>
+  <!-- 🔹 HEADER -->
+  <header class="flex justify-between items-center px-4 py-3 bg-fanny-black shadow-lg sticky top-0 z-40">
+    <div class="logo flex items-center space-x-2">
+      <a href="/" class="flex items-center" aria-label="FanyLac - Volver a la página de inicio">
+        <img src="img/logo/fanylac-logo.png" 
+             onerror="this.src='https://placehold.co/180x60/fanny-yellow/fanny-black?text=FanyLac'"
+             alt="FanyLac: Quesos Artesanales, Yogurt y Lácteos Frescos del Valle" 
+             class="logo-imagen">
+        <span class="text-fanny-yellow font-bold text-2xl hidden md:block">FanyLac</span>
+      </a>
+    </div>
+
+    <div class="controls flex-1 max-w-xl mx-4">
+      <div class="buscador-contenedor relative">
+        <input id="search" type="search" placeholder="Buscar producto..." 
+          class="w-full pl-10 pr-4 py-2 rounded-full text-gray-800 bg-white shadow-inner 
+          focus:ring-2 focus:ring-fanny-yellow focus:outline-none placeholder-gray-500"/>
+        <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" 
+          fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="carrito-icono relative p-2 md:p-3 bg-fanny-red rounded-full cursor-pointer hover:bg-red-800 transition shadow-lg" id="carrito-icono">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" 
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 
+              2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+      </svg>
+      <span id="contador-carrito" 
+            class="absolute -top-1 -right-1 bg-fanny-yellow text-fanny-black font-extrabold text-xs w-5 h-5 flex items-center justify-center rounded-full border-2 border-fanny-black">0</span>
+    </div>
+  </header>
+
+  <!-- 🔹 MENÚ CATEGORÍAS -->
+  <nav class="bg-fanny-black shadow-inner sticky top-[130px] z-30">
+    <ul class="categorias flex justify-center space-x-2 md:space-x-4 p-3 overflow-x-auto whitespace-nowrap">
+      <li><button class="categoria bg-fanny-yellow text-fanny-black font-semibold rounded-full px-4 py-1 hover:opacity-90 transition shadow-md" data-cat="todos">Todos</button></li>
+      <li><button class="categoria text-white bg-gray-700 hover:bg-gray-600 rounded-full px-4 py-1 transition" data-cat="quesos">Quesos</button></li>
+      <li><button class="categoria text-white bg-gray-700 hover:bg-gray-600 rounded-full px-4 py-1 transition" data-cat="yogurt">Yogurt</button></li>
+      <li><button class="categoria text-white bg-gray-700 hover:bg-gray-600 rounded-full px-4 py-1 transition" data-cat="frutas">Frutas Secas</button></li>
+      <li><button class="categoria text-white bg-gray-700 hover:bg-gray-600 rounded-full px-4 py-1 transition" data-cat="rosquitas">Rosquitas</button></li>
+      <li><button class="categoria text-white bg-gray-700 hover:bg-gray-600 rounded-full px-4 py-1 transition" data-cat="galletas">Galletas</button></li>
+    </ul>
+  </nav>
+
+  <!-- 🔹 HERO -->
+  <section id="hero-slider" class="relative w-full h-[40vh] md:h-[50vh] overflow-hidden shadow-2xl">
+    <div id="slider-container"></div>
+
+    <button id="prev-btn" class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-80 transition z-10">
+      &#10094;
+    </button>
+    <button id="next-btn" class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-80 transition z-10">
+      &#10095;
+    </button>
+    <div id="dots-container" class="absolute bottom-4 left-0 right-0 flex justify-center space-x-2 z-10"></div>
+  </section>
+
+  <!-- 🔹 SECCIÓN SEO -->
+  <section class="bg-white text-center py-12 px-6 md:px-20">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-fanny-black mb-4">
+      Quesos Artesanales FanyLac – Lácteos Naturales del Valle del Perú 🧀
+    </h1>
+    <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+      En <strong>FanyLac</strong> trabajamos junto a <strong>productores locales del valle del Perú</strong>, 
+      quienes elaboran nuestros deliciosos <strong>quesos y lácteos artesanales</strong>. 
+      Nosotros nos encargamos de llevarlos hasta ti <em>frescos, naturales y con la calidad que nos representa</em>.
+    </p>
+
+    <div class="flex justify-center mt-8">
+      <a href="#productos" class="bg-fanny-yellow text-fanny-black font-semibold px-6 py-3 rounded-full shadow hover:bg-yellow-400 transition">
+        Ver Productos
+      </a>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="bg-gray-50 p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <i class="fa-solid fa-cow text-4xl text-fanny-yellow mb-3"></i>
+        <h3 class="text-xl font-bold text-fanny-black">Productores Locales</h3>
+        <p class="text-gray-600">Apoyamos a pequeños productores del valle del Perú, garantizando calidad y frescura.</p>
+      </div>
+      <div class="bg-gray-50 p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <i class="fa-solid fa-truck-fast text-4xl text-fanny-yellow mb-3"></i>
+        <h3 class="text-xl font-bold text-fanny-black">Delivery a Domicilio</h3>
+        <p class="text-gray-600">Llevamos tus quesos y yogures favoritos hasta la puerta de tu casa en Trujillo y alrededores.</p>
+      </div>
+      <div class="bg-gray-50 p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <i class="fa-solid fa-leaf text-4xl text-fanny-yellow mb-3"></i>
+        <h3 class="text-xl font-bold text-fanny-black">Natural y Fresco</h3>
+        <p class="text-gray-600">Sin conservantes ni químicos. Solo sabor auténtico y frescura garantizada en cada producto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 PRODUCTOS -->
+  <main class="grid" id="productos">
+    <h2 class="col-span-full text-center text-4xl font-bold text-fanny-black pt-10 pb-6">
+      Nuestros Quesos Artesanales y Lácteos Frescos
+    </h2>
+    <p class="col-span-full text-center text-gray-500 p-8">Cargando productos...</p>
+  </main>
+
+  <!-- 🔹 CARRITO DE COMPRAS -->
+<div id="carrito" class="fixed top-0 right-0 w-full md:w-96 h-full bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+  <div class="flex justify-between items-center bg-fanny-black text-white p-4">
+    <h2 class="text-lg font-bold">Tu Carrito 🧀</h2>
+    <button id="cerrar-carrito" class="text-fanny-yellow font-extrabold text-xl">&times;</button>
+  </div>
+  <div id="carrito-items" class="p-4 overflow-y-auto h-[70%]">
+    <p class="text-gray-500 text-center mt-10">Tu carrito está vacío</p>
+  </div>
+  <div class="p-4 border-t border-gray-200">
+    <p class="text-lg font-semibold mb-2">Total: <span id="total-carrito">S/ 0.00</span></p>
+    <button id="btn-comprar" class="w-full bg-fanny-yellow text-fanny-black font-bold py-2 rounded-full hover:bg-yellow-400 transition">
+      Finalizar Compra
+    </button>
+  </div>
+</div>
+
+
+  <!-- 🔹 FOOTER -->
+  <footer class="bg-gray-800 text-gray-300">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+        <div class="flex flex-col items-center text-center">
+          <img src="img/logo/fanylac-logo.png" alt="FanyLac Logo" class="w-32 md:w-40 mb-2 hover:opacity-90 transition duration-300">
+          <h3 class="font-bold text-fanny-yellow text-lg leading-tight">FanyLac</h3>
+          <p class="text-sm leading-tight">Quesos - Descubre el Sabor Artesano.</p>
+          <p class="text-sm leading-tight">RUC: 20415891045</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-white text-lg mb-3">Enlaces</h3>
+          <ul class="space-y-1">
+            <li><a href="#" class="hover:text-fanny-yellow transition">Quiénes Somos</a></li>
+            <li><a href="#" class="hover:text-fanny-yellow transition">Nuestras Tiendas</a></li>
+            <li><a href="#" class="hover:text-fanny-yellow transition">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-white text-lg mb-3">Síguenos</h3>
+          <div class="flex space-x-3 text-2xl">
+            <a href="https://www.facebook.com/" target="_blank" class="text-white hover:text-fanny-yellow transition"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/" target="_blank" class="text-white hover:text-fanny-yellow transition"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/51920165696" target="_blank" class="text-white hover:text-fanny-yellow transition"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.tiktok.com/" target="_blank" class="text-white hover:text-fanny-yellow transition"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-gray-700 text-center">
+        <p>&copy; Desarrollado por 
+          <a href="https://bytsac.com" target="_blank" class="hover:text-fanny-yellow font-semibold">bytsac.com</a> 
+          - FanyLac. Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

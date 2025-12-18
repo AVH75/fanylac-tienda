@@ -1,0 +1,350 @@
+/* --- Estilos Personalizados para FanyLac - DARK MODE PREMIUM --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* --- PALETA DARK MODE --- */
+:root {
+    --negro-principal: #121212; /* Fondo General */
+    --gris-oscuro: #1F1F1F;     /* Contenedores, Cards, Header/Footer */
+    --blanco-puro: #FFFFFF;     /* Texto principal */
+    --gris-claro: #CCC;         /* Texto secundario, enlaces en footer */
+    --amarillo-vibrante: #FFC300; /* Accento, Precios, Botón Agregar, Categoría Activa */
+    --rojo-vino: #900C3F;       /* Botón Principal (Slider) / Alertas */
+    --gris-borde: #333;         /* Bordes y separadores sutiles */
+}
+
+/* --- General y Tipografía --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--negro-principal);
+    color: var(--blanco-puro);
+}
+
+/* --- CABECERA (Header) --- */
+.header-main {
+    background-color: var(--gris-oscuro);
+    padding: 15px 0;
+    border-bottom: 1px solid var(--gris-borde);
+}
+
+.logo-img {
+    height: 40px; 
+    width: auto;
+    object-fit: contain;
+}
+
+/* INPUT DE BÚSQUEDA */
+#search {
+    background-color: #333;
+    border: 1px solid #444;
+    color: var(--blanco-puro);
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+#search::placeholder {
+    color: #AAA;
+}
+
+/* --- NAVEGACIÓN DE CATEGORÍAS --- */
+.categorias {
+    background-color: var(--gris-oscuro); 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.categoria {
+    padding: 8px 16px;
+    border-radius: 9999px; 
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: var(--gris-claro);
+}
+
+.categoria:hover {
+    background-color: rgba(255, 255, 255, 0.1); 
+    color: var(--blanco-puro);
+}
+
+.categoria.activo {
+    background-color: var(--amarillo-vibrante); /* ACTIVO: Amarillo Vibrante */
+    color: var(--negro-principal); /* Texto oscuro sobre amarillo */
+    border-color: var(--amarillo-vibrante);
+    font-weight: 600;
+}
+
+/* --- SLIDER HERO --- */
+#slider-container {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    flex: 0 0 100%; 
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.slide-overlay {
+    background-color: rgba(0, 0, 0, 0.6); 
+    color: var(--blanco-puro); 
+    /* Asegurar que el overlay cubra todo, ya que el JS lo maneja con absolute/inset-0 */
+}
+
+/* Estilo del botón "Comprar Ahora" en el slider */
+.slide-overlay button {
+    background-color: var(--rojo-vino);
+    color: var(--blanco-puro);
+}
+.slide-overlay button:hover {
+    background-color: #A01C4F;
+}
+
+/* --- PRODUCTOS (GRID) --- */
+#productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.producto {
+    background-color: var(--gris-oscuro); /* CARDS: Gris Oscuro */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 1px solid var(--gris-borde); 
+    display: flex;
+    flex-direction: column;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.6);
+}
+
+.producto-imagen-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    /* CLAVE: Fondo oscuro para cuando la imagen tiene fondo blanco */
+    background-color: var(--gris-borde); 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+.producto-imagen-wrapper img {
+    width: 100%;
+    height: 100%;
+    /* CLAVE: Mantiene la imagen completa dentro del wrapper para que se vea el fondo oscuro */
+    object-fit: contain; 
+    transition: transform 0.3s ease;
+}
+
+.producto-contenido {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px; 
+    text-align: center; /* Centrar contenido de la tarjeta */
+}
+
+/* Título y descripción */
+.producto-contenido h3 {
+    color: var(--blanco-puro);
+}
+.producto-contenido .descripcion {
+    color: var(--gris-claro);
+}
+
+/* Precios */
+.precio {
+    color: var(--amarillo-vibrante);
+    font-size: 1.5rem;
+}
+.stock {
+    color: #AAA;
+}
+
+/* Botón de Agregar al Carrito (CLASE USADA EN JS: .boton-agregar / .agregar-carrito-btn) */
+.agregar-carrito-btn { 
+    background-color: var(--amarillo-vibrante); /* Amarillo Vibrante */
+    color: var(--negro-principal); /* Texto negro sobre el amarillo */
+    border: none;
+    padding: 10px 15px;
+    border-radius: 9999px; /* rounded-full */
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%; 
+    margin-top: 15px; 
+}
+
+.agregar-carrito-btn:hover {
+    background-color: #FFD54F; /* Tono más claro */
+}
+
+/* Estilo para botón agotado */
+.agregar-carrito-btn[disabled] {
+    background-color: #333;
+    color: #888;
+    cursor: not-allowed;
+}
+
+
+/* --- ASIDE CARRITO LATERAL (POSICIONAMIENTO Y ESTILO DARK MODE) --- */
+#carrito {
+    position: fixed; 
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 350px; 
+    height: 100vh; /* Ocupa toda la altura de la ventana */
+    z-index: 50; 
+    background-color: var(--gris-oscuro); 
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.5);
+
+    /* Clases para el toggle del JS */
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(100%); /* Inicialmente oculto a la derecha */
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* CLASES DE MOVIMIENTO PARA JAVASCRIPT */
+.translate-x-0 {
+    transform: translateX(0) !important; /* Muestra el carrito */
+}
+.translate-x-full {
+    transform: translateX(100%) !important; /* Oculta el carrito */
+}
+
+.carrito-header {
+    border-bottom: 1px solid var(--gris-borde);
+    color: var(--blanco-puro);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.lista-carrito {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Permite que tome el espacio restante */
+    overflow-y: auto; /* Scroll dentro del cuerpo del carrito */
+}
+
+.item-carrito {
+    border-bottom: 1px solid var(--gris-borde);
+    color: var(--blanco-puro);
+    padding: 10px 0;
+}
+.item-carrito .info strong {
+    color: var(--amarillo-vibrante); /* Precio total por item */
+}
+/* Botones de cantidad en carrito */
+.item-carrito button {
+    background-color: #333;
+    color: var(--blanco-puro);
+    border: none;
+    transition: background-color 0.2s;
+}
+.item-carrito button:hover {
+    background-color: #555;
+}
+
+.carrito-footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--gris-borde);
+}
+
+#total {
+    color: var(--amarillo-vibrante);
+}
+
+/* Botones de acción del carrito */
+#vaciar-carrito {
+    background-color: #555;
+    color: var(--blanco-puro);
+    border-radius: 6px;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+#vaciar-carrito:hover {
+    background-color: #666;
+}
+
+#btn-whatsapp {
+    background-color: #2ECC71; /* Verde esmeralda para WhatsApp */
+    color: var(--blanco-puro);
+    border-radius: 6px;
+    padding: 12px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+}
+#btn-whatsapp:hover {
+    background-color: #3CDD81;
+}
+
+/* --- FOOTER (Se mantiene oscuro) --- */
+footer {
+    background-color: var(--gris-oscuro); 
+    color: var(--gris-claro); 
+    font-size: 0.9rem;
+    border-top: 1px solid var(--gris-borde);
+    padding: 20px;
+}
+
+footer a {
+    color: var(--gris-claro);
+}
+
+footer a:hover {
+    color: var(--blanco-puro);
+}
+
+/* --- ALERTA FLOTANTE --- */
+.alerta {
+    position: fixed;
+    top: 20px;
+    right: 20px; /* Cambiado a top/right para que no interfiera con el footer */
+    transform: translateX(100%) translateY(0); 
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    opacity: 0;
+    /* El JS gestiona el background-color (rojo/verde) */
+}
+
+.alerta.visible {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+}
+
+/* --- RESPONSIVIDAD --- */
+@media (max-width: 400px) {
+    #carrito {
+        max-width: 100%;
+        width: 100%;
+    }
+}
